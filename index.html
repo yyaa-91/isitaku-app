@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>石卓 - 卓球サークル 練習カレンダー＆連絡ボード</title>
+  <meta name="theme-color" content="#0ea5e9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="石卓" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- トップヘッダー（卓球台＆水色モチーフ） -->
+  <header class="app-header">
+    <div class="header-court-lines" aria-hidden="true"></div>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <!-- 卓球ラケット＋ピンポン玉 SVG -->
+          <svg viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="30" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
+            <!-- ラケットの持ち手 -->
+            <path d="M25 38L16 51C14.8 52.7 15.2 55 16.9 56.1C18.6 57.2 20.9 56.8 22 55.1L30 42" fill="#FDE68A" stroke="#0369A1" stroke-width="2" stroke-linecap="round" />
+            <!-- ラケットのラバー -->
+            <ellipse cx="35" cy="27" rx="14.5" ry="15.5" transform="rotate(32 35 27)" fill="#F43F5E" stroke="#FFFFFF" stroke-width="2.5" />
+            <!-- ハイライト -->
+            <path d="M29 19C32 16.5 36.5 16.5 39.5 18.5" stroke="rgba(255,255,255,0.55)" stroke-width="2.2" stroke-linecap="round" />
+            <!-- ピンポン玉 -->
+            <circle cx="48" cy="43" r="6.5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2" />
+            <circle cx="46.5" cy="41.5" r="1.5" fill="#BAE6FD" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>石卓</h1>
+            <span class="brand-tag">TABLE TENNIS CLUB</span>
+          </div>
+          <p class="brand-subtitle">練習スケジュール・出欠申請・連絡ボード</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="role-badge" class="role-badge role-member" title="現在の権限モード">
+          <span class="role-dot"></span>
+          <span id="role-badge-text">メンバー閲覧モード</span>
+        </div>
+        <button id="btn-host-auth" class="btn btn-header-ghost" type="button">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>ホストログイン</span>
+        </button>
+        <button id="btn-host-settings" class="btn btn-header-icon hidden" type="button" title="ホスト設定・データ管理" aria-label="ホスト設定">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ホストモード案内バー -->
+  <div id="host-banner" class="host-banner hidden">
+    <div class="host-banner-inner">
+      <div class="host-banner-msg">
+        <span class="host-pill">HOST MODE</span>
+        <span>ホスト編集モード中：練習日程の追加・編集や、お知らせの投稿ができます。</span>
+      </div>
+      <div class="host-banner-actions">
+        <button id="btn-banner-add-practice" class="btn btn-sm btn-primary" type="button">＋ 練習を追加</button>
+        <button id="btn-banner-add-notice" class="btn btn-sm btn-secondary" type="button">＋ お知らせ投稿</button>
+        <button id="btn-host-logout" class="btn btn-sm btn-ghost" type="button">編集を終了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 次回練習のハイライトストリップ -->
+  <section class="next-practice-strip" aria-label="次回の練習予定">
+    <div class="container">
+      <div id="next-practice-card" class="next-practice-card">
+        <!-- JSで描画 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- モバイル用クイックタブ -->
+  <nav class="mobile-nav" aria-label="セクション移動">
+    <button class="mobile-tab active" data-target="section-calendar" type="button">📅 カレンダー</button>
+    <button class="mobile-tab" data-target="section-detail" type="button">🏓 練習詳細・出欠</button>
+    <button class="mobile-tab" data-target="section-notices" type="button">📢 お知らせ</button>
+  </nav>
+
+  <!-- メインコンテンツ -->
+  <main class="container main-grid">
+    <!-- 左カラム：カレンダー + 選択日/今後の練習＆出欠 -->
+    <div class="main-primary">
+      <!-- 練習カレンダーカード -->
+      <section id="section-calendar" class="card calendar-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title">
+              <span class="title-icon">📅</span>
+              練習カレンダー
+            </h2>
+            <p class="card-desc">練習日を選ぶと詳細確認・出欠申請・Googleカレンダー転送ができます</p>
+          </div>
+          <div class="calendar-toolbar">
+            <button id="btn-export-all-ics" class="btn btn-outline btn-sm" type="button" title="今後の練習をまとめてカレンダーファイル(.ics)で保存">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>まとめて転送 (.ics)</span>
+            </button>
+            <button id="btn-add-practice-cal" class="btn btn-primary btn-sm host-only hidden" type="button">
+              ＋ 練習日を追加
+            </button>
+          </div>
+        </div>
+
+        <!-- 月ナビゲーション -->
+        <div class="calendar-nav">
+          <div class="calendar-nav-controls">
+            <button id="btn-prev-month" class="btn-icon" type="button" aria-label="前の月">‹</button>
+            <h3 id="calendar-month-label" class="calendar-month-label">2026年 12月</h3>
+            <button id="btn-next-month" class="btn-icon" type="button" aria-label="次の月">›</button>
+            <button id="btn-today-month" class="btn btn-xs btn-soft" type="button">今月</button>
+          </div>
+          <div class="calendar-legend">
+            <span class="legend-item"><span class="legend-dot dot-coach"></span>コーチあり</span>
+            <span class="legend-item"><span class="legend-dot dot-self"></span>コーチなし</span>
+          </div>
+        </div>
+
+        <!-- 曜日ヘッダー -->
+        <div class="calendar-weekdays" aria-hidden="true">
+          <div class="weekday sun">日</div>
+          <div class="weekday">月</div>
+          <div class="weekday">火</div>
+          <div class="weekday">水</div>
+          <div class="weekday">木</div>
+          <div class="weekday">金</div>
+          <div class="weekday sat">土</div>
+        </div>
+
+        <!-- 日付グリッド -->
+        <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="月間練習カレンダー">
+          <!-- JSで描画 -->
+        </div>
+        <p id="host-calendar-hint" class="calendar-hint host-only hidden">
+          💡 ホストモード中：日付マスをクリックすると、その日の練習を追加・確認できます。
+        </p>
+      </section>
+
+      <!-- 練習詳細・参加申請セクション -->
+      <section id="section-detail" class="card detail-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title">
+              <span class="title-icon">🏓</span>
+              <span id="detail-section-title">練習詳細・出欠申請</span>
+            </h2>
+            <p class="card-desc">練習内容の確認、Googleカレンダーへの追加、メンバーの出欠申請ができます</p>
+          </div>
+          <div class="view-toggle" role="tablist" aria-label="表示切替">
+            <button id="tab-selected-day" class="toggle-btn active" type="button" role="tab">選択中</button>
+            <button id="tab-upcoming-list" class="toggle-btn" type="button" role="tab">今後の練習一覧</button>
+          </div>
+        </div>
+
+        <div id="practice-detail-container" class="practice-detail-container">
+          <!-- JSで描画 -->
+        </div>
+      </section>
+    </div>
+
+    <!-- 右カラム：お知らせ・連絡事項 + 卓球豆知識/使い方 -->
+    <aside id="section-notices" class="main-sidebar">
+      <section class="card notice-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h2 class="card-title">
+              <span class="title-icon">📢</span>
+              お知らせ・連絡事項
+            </h2>
+            <p class="card-desc">ホストからの連絡事項が表示されます</p>
+          </div>
+          <button id="btn-add-notice" class="btn btn-primary btn-sm host-only hidden" type="button">
+            ＋ 投稿
+          </button>
+        </div>
+
+        <div id="notice-list" class="notice-list">
+          <!-- JSで描画 -->
+        </div>
+      </section>
+
+      <!-- カレンダー連携・使い方の案内カード -->
+      <section class="card guide-card">
+        <h3 class="guide-title">🏓 メンバーの方へ（使い方）</h3>
+        <ul class="guide-list">
+          <li><strong>出欠申請：</strong>練習日を選んで名前と「参加・未定・不参加」を送信するだけ。同じ名前で再送信すると内容を変更できます。</li>
+          <li><strong>カレンダー転送：</strong>各練習の「Googleカレンダーに追加」または「.ics保存」からスマホのカレンダーに登録できます。</li>
+          <li><strong>編集について：</strong>練習日程の登録やお知らせの投稿は、ホストのみパスワード認証後に操作できます。</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <span>🏓 卓球サークル「石卓」メンバーアプリ</span>
+      <span class="footer-note">データはブラウザに自動保存されます（ホスト設定からバックアップ可能）</span>
+    </div>
+  </footer>
+
+  <!-- モーダル：ホストログイン -->
+  <div id="modal-host-login" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="login-modal-title">🔑 ホスト認証</h3>
+        <button class="modal-close" data-close-modal="modal-host-login" type="button" aria-label="閉じる">×</button>
+      </div>
+      <form id="form-host-login" class="modal-body">
+        <p class="modal-desc">練習日程の登録・編集や、お知らせの投稿を行うにはホスト用パスワードを入力してください。</p>
+        <div class="form-group">
+          <label for="input-host-password">ホストパスワード</label>
+          <input id="input-host-password" type="password" placeholder="パスワードを入力" autocomplete="current-password" required />
+          <p id="login-error" class="form-error hidden"></p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close-modal="modal-host-login" type="button">キャンセル</button>
+          <button class="btn btn-primary" type="submit">ログインして編集する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- モーダル：練習日程の追加・編集（ホスト専用） -->
+  <div id="modal-practice" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="practice-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="practice-modal-title">🏓 練習日程を登録</h3>
+        <button class="modal-close" data-close-modal="modal-practice" type="button" aria-label="閉じる">×</button>
+      </div>
+      <form id="form-practice" class="modal-body">
+        <input type="hidden" id="practice-id" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="practice-date">練習日 <span class="req">*</span></label>
+            <input id="practice-date" type="date" required />
+          </div>
+          <div class="form-group">
+            <label for="practice-location">練習場所 <span class="req">*</span></label>
+            <input id="practice-location" type="text" placeholder="積水アリーナ" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="practice-start">開始時間 <span class="req">*</span></label>
+            <input id="practice-start" type="time" value="13:00" required />
+          </div>
+          <div class="form-group">
+            <label for="practice-end">終了時間 <span class="req">*</span></label>
+            <input id="practice-end" type="time" value="17:00" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>コーチの有無 <span class="req">*</span></label>
+          <div class="coach-radio-group">
+            <label class="coach-option">
+              <input type="radio" name="practice-coach" value="yes" checked />
+              <span class="coach-option-box">
+                <strong>🎓 コーチあり</strong>
+                <small>指導・レッスンありの練習日</small>
+              </span>
+            </label>
+            <label class="coach-option">
+              <input type="radio" name="practice-coach" value="no" />
+              <span class="coach-option-box">
+                <strong>🏓 コーチなし</strong>
+                <small>通常練習・自由打ち・ゲームなど</small>
+              </span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="practice-memo">補足・練習メニュー（任意）</label>
+          <textarea id="practice-memo" rows="3" placeholder="例：台は4台予約済み。前半は多球練習、後半はダブルス試合予定です。"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close-modal="modal-practice" type="button">キャンセル</button>
+          <button class="btn btn-primary" type="submit">保存する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- モーダル：お知らせ投稿・編集（ホスト専用） -->
+  <div id="modal-notice" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="notice-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="notice-modal-title">📢 お知らせを投稿</h3>
+        <button class="modal-close" data-close-modal="modal-notice" type="button" aria-label="閉じる">×</button>
+      </div>
+      <form id="form-notice" class="modal-body">
+        <input type="hidden" id="notice-id" />
+        <div class="form-group">
+          <label for="notice-title">タイトル <span class="req">*</span></label>
+          <input id="notice-title" type="text" placeholder="例：1月の練習日程を公開しました！" required />
+        </div>
+        <div class="form-group">
+          <label for="notice-body">内容 <span class="req">*</span></label>
+          <textarea id="notice-body" rows="5" placeholder="メンバーへのお知らせ・連絡事項を入力してください" required></textarea>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input id="notice-pinned" type="checkbox" />
+            <span>📌 重要なお知らせとして上部に固定表示する</span>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" data-close-modal="modal-notice" type="button">キャンセル</button>
+          <button class="btn btn-primary" type="submit">投稿する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- モーダル：ホスト設定・データ管理 -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="settings-modal-title">⚙️ ホスト設定・データ管理</h3>
+        <button class="modal-close" data-close-modal="modal-settings" type="button" aria-label="閉じる">×</button>
+      </div>
+      <div class="modal-body settings-sections">
+        <!-- デフォルト場所設定 -->
+        <form id="form-default-location" class="settings-block">
+          <h4>基本設定</h4>
+          <div class="form-group">
+            <label for="setting-default-location">デフォルトの練習場所</label>
+            <div class="inline-form">
+              <input id="setting-default-location" type="text" required />
+              <button class="btn btn-secondary btn-sm" type="submit">更新</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- パスワード変更 -->
+        <form id="form-change-password" class="settings-block">
+          <h4>ホストパスワードの変更</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="new-password">新しいパスワード（4文字以上）</label>
+              <input id="new-password" type="password" minlength="4" placeholder="新しいパスワード" required />
+            </div>
+            <div class="form-group">
+              <label for="confirm-password">確認用</label>
+              <input id="confirm-password" type="password" minlength="4" placeholder="もう一度入力" required />
+            </div>
+          </div>
+          <p id="password-change-msg" class="form-error hidden"></p>
+          <button class="btn btn-primary btn-sm" type="submit">パスワードを変更する</button>
+        </form>
+
+        <!-- データ管理 -->
+        <div class="settings-block">
+          <h4>データのバックアップ・復元</h4>
+          <p class="modal-desc">練習日程・出欠・お知らせのデータをJSONファイルとして保存・読み込みできます。</p>
+          <div class="btn-group-wrap">
+            <button id="btn-export-json" class="btn btn-outline btn-sm" type="button">💾 JSONデータを書き出す</button>
+            <label class="btn btn-outline btn-sm file-btn">
+              📂 JSONデータを読み込む
+              <input id="input-import-json" type="file" accept="application/json,.json" hidden />
+            </label>
+            <button id="btn-reset-demo" class="btn btn-danger-outline btn-sm" type="button">🔄 サンプルデータに戻す</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- メンバー名サジェスト -->
+  <datalist id="member-name-suggestions"></datalist>
+
+  <!-- トースト通知 -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/calendar-export.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# ローカル確認用スクリプトは公開対象から除外
+server.ps1
+.DS_Store
+Thumbs.db

@@ -1,0 +1,32 @@
+{
+  "name": "石卓 - 卓球サークル 練習カレンダー＆連絡ボード",
+  "short_name": "石卓",
+  "description": "卓球サークル「石卓」の練習日程カレンダー・出欠申請・お知らせボード",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0ea5e9",
+  "theme_color": "#0ea5e9",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
